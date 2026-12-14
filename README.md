@@ -6,8 +6,8 @@ Week 1 project for the SkillMe Full Stack Engineering internship. The portfolio 
 
 Open `index.html` in a browser. The page has no build step or dependencies.
 
-## Personalize before sharing
+## Featured projects
 
-- Replace `images/profile-placeholder.png` with your profile photo and update the image path, dimensions, and alt text in `index.html`.
-- Replace the two sample project cards with your real project titles, descriptions, and links.
-- Add the contact details you want to share publicly.
+- [PieceSaathi](https://github.com/bhavyaxtech/PieceSaathi)
+- [Intelli Credit](https://github.com/bhavyaxtech/Intelli-Credit)
+- [Anonymous Chat Platform](https://github.com/bhavyaxtech/anon-chat)
