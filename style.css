@@ -149,7 +149,7 @@ section {
   scroll-margin-top: 1.5rem;
 }
 
-.projects {
+.content-section {
   padding-block: 2rem 3.5rem;
   border-top: 1px solid var(--mint);
 }
@@ -160,13 +160,13 @@ h2 {
   letter-spacing: -0.045em;
 }
 
-.project-list {
+.project-list, .certification-list {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
 }
 
-.project-card {
+.project-card, .certification-card {
   display: flex;
   flex: 1 1 16rem;
   flex-direction: column;
@@ -175,6 +175,9 @@ h2 {
   border: 1px solid var(--mint);
   border-radius: 0.8rem;
   box-shadow: 0 0.4rem 1rem var(--mint);
+}
+
+.project-card {
   transition: transform 180ms ease;
 }
 
@@ -182,7 +185,7 @@ h2 {
   transform: translateY(-4px);
 }
 
-.project-card h3 {
+.project-card h3, .certification-card h3, .experience-list h3 {
   font-size: 1.3rem;
 }
 
@@ -190,6 +193,34 @@ h2 {
   align-self: flex-start;
   margin-block-start: auto;
   padding-block-start: 0.55rem;
+  font-weight: 650;
+}
+
+.experience-list, .certification-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experience-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.5rem;
+  padding-block: 1.15rem;
+  border-block-end: 1px solid var(--mint);
+}
+
+.experience-list li > .section-label {
+  flex: 0 0 min(12rem, 100%);
+}
+
+.experience-list li > div {
+  flex: 1 1 22rem;
+}
+
+.organization {
+  margin-block: 0.25rem;
+  color: var(--accent);
   font-weight: 650;
 }
 
