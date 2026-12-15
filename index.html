@@ -7,12 +7,16 @@
     <title>Bhavya Sri Akkenapally | Portfolio</title>
     <link rel="icon" type="image/webp" href="images/bhavya-sri.webp">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
   </head>
   <body>
     <header class="site-header">
       <div class="container header-inner">
         <a class="wordmark" href="#about">Bhavya Sri<span>.</span></a>
-        <nav aria-label="Main navigation">
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>
+          <span aria-hidden="true">☰</span> Menu
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Main navigation">
           <ul class="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#projects">Projects</a></li>
@@ -37,26 +41,22 @@
 
       <section id="projects" class="content-section" aria-labelledby="projects-heading">
         <h2 id="projects-heading">Projects</h2>
-        <div class="project-list">
-          <article class="project-card">
-            <p class="section-label">React · FastAPI · SQLite</p>
-            <h3>PieceSaathi</h3>
-            <p>An offline voice work register in Hindi and Telugu for tracking piece-rate assignments, handovers and payments.</p>
-            <a href="https://github.com/bhavyaxtech/PieceSaathi">View PieceSaathi on GitHub <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="project-card">
-            <p class="section-label">React · FastAPI · PostgreSQL</p>
-            <h3>Intelli Credit</h3>
-            <p>A credit appraisal prototype that extracts data from financial documents with OCR and generates downloadable reports.</p>
-            <a href="https://github.com/bhavyaxtech/Intelli-Credit">View Intelli Credit on GitHub <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="project-card">
-            <p class="section-label">React · Node.js · WebSockets</p>
-            <h3>Anonymous Chat Platform</h3>
-            <p>A real-time chat app with multiple rooms and anonymous sessions.</p>
-            <a href="https://github.com/bhavyaxtech/anon-chat">View chat app on GitHub <span aria-hidden="true">↗</span></a>
-          </article>
+        <div class="project-filters" role="group" aria-label="Filter projects" hidden>
+          <button type="button" data-tag="" aria-pressed="true" aria-controls="project-list">All</button>
+          <button type="button" data-tag="Python" aria-pressed="false" aria-controls="project-list">Python</button>
+          <button type="button" data-tag="Node.js" aria-pressed="false" aria-controls="project-list">Node.js</button>
         </div>
+        <p class="project-count" role="status"></p>
+        <div id="project-list" class="project-list"></div>
+        <template id="project-card-template">
+          <article class="project-card">
+            <p class="section-label"></p>
+            <h3></h3>
+            <p class="project-description"></p>
+            <a>View on GitHub <span aria-hidden="true">↗</span></a>
+          </article>
+        </template>
+        <noscript><p><a href="https://github.com/bhavyaxtech?tab=repositories">Browse my projects on GitHub</a></p></noscript>
       </section>
 
       <section id="experience" class="content-section" aria-labelledby="experience-heading">

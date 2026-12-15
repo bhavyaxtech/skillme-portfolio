@@ -69,16 +69,44 @@ h1, h2, h3 {
   color: var(--accent);
 }
 
+.menu-toggle, .project-filters button {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.45rem;
+  background: var(--paper);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.menu-toggle:focus-visible, .project-filters button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.menu-toggle:not([hidden]) + .site-nav:not(.is-open) {
+  display: none;
+}
+
+.site-nav {
+  flex: 1 0 100%;
+}
+
 .nav-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem clamp(1rem, 4vw, 2rem);
+  flex-direction: column;
+  gap: 0.35rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .nav-links a {
+  display: inline-block;
+  padding-block: 0.4rem;
   color: var(--ink);
   font-weight: 600;
   text-decoration: none;
@@ -160,6 +188,26 @@ h2 {
   letter-spacing: -0.045em;
 }
 
+.project-filters:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-filters button:hover {
+  background: var(--mint);
+}
+
+.project-filters button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.project-count:not(:empty) {
+  margin-block: 0.65rem 1rem;
+  font-size: 0.9rem;
+}
+
 .project-list, .certification-list {
   display: flex;
   flex-wrap: wrap;
@@ -178,6 +226,8 @@ h2 {
 }
 
 .project-card {
+  flex: 0 1 100%;
+  min-width: 0;
   transition: transform 180ms ease;
 }
 
@@ -247,6 +297,32 @@ h2 {
 .site-footer {
   margin-block-start: 2rem;
   border-block-start: 1px solid var(--mint);
+}
+
+@media (min-width: 44rem) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .site-nav, .menu-toggle:not([hidden]) + .site-nav:not(.is-open) {
+    display: block;
+    flex: 0 1 auto;
+  }
+
+  .nav-links {
+    flex-direction: row;
+    gap: 0.5rem clamp(1rem, 2.4vw, 2rem);
+  }
+
+  .project-card {
+    flex-basis: calc((100% - 1rem) / 2);
+  }
+}
+
+@media (min-width: 58rem) {
+  .project-card {
+    flex-basis: calc((100% - 2rem) / 3);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
